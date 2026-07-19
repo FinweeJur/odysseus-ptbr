@@ -34,7 +34,8 @@ import os
 HOST = os.getenv("DEMO_IMAP_HOST", "localhost")
 PORT = int(os.getenv("DEMO_IMAP_PORT", "31143"))
 USER = os.getenv("DEMO_IMAP_USER", "demo@odysseus.local")
-PASSWORD = os.getenv("DEMO_IMAP_PASSWORD", "demodemo")
+# Local-container-only password (must match manage.sh, which reads the same var).
+PASSWORD = os.getenv("DEMO_IMAP_PASSWORD", "change-me-local-only")
 
 # Marker header on every message we create — lets a human (or a future cleanup)
 # tell demo mail apart at a glance.

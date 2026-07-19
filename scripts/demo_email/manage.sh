@@ -14,7 +14,9 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 DOCKER_DIR="${ODYSSEUS_DEMO_MAIL_DIR:-$HOME/docker/snappymail}"
 USERS_FILE="$DOCKER_DIR/dovecot/conf/users"
 DEMO_USER="demo@odysseus.local"
-DEMO_PASS="demodemo"
+# Local-container-only password; override via DEMO_IMAP_PASSWORD (must match
+# what demo_account.py / seed_demo_emails.py use — they read the same var).
+DEMO_PASS="${DEMO_IMAP_PASSWORD:-change-me-local-only}"
 HERE="$REPO/scripts/demo_email"
 # Use the app's venv (has bcrypt/httpx + the app modules); fall back to python3.
 PY="$REPO/venv/bin/python"; [ -x "$PY" ] || PY="python3"

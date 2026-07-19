@@ -12,6 +12,7 @@ Run from the repo root so the app's modules import cleanly.
 """
 from __future__ import annotations
 
+import os
 import sys
 import uuid
 from pathlib import Path
@@ -25,7 +26,10 @@ from src.secret_storage import encrypt  # noqa: E402
 
 NAME = "Demo"
 IMAP_USER = "demo@odysseus.local"
-IMAP_PASSWORD = "demodemo"
+# Local-container-only Dovecot password. Override via DEMO_IMAP_PASSWORD — the
+# value must match what manage.sh used when creating the Dovecot user (it reads
+# the same env var). The default is a placeholder for throwaway local demos.
+IMAP_PASSWORD = os.environ.get("DEMO_IMAP_PASSWORD", "change-me-local-only")
 # Owner empty-string => same list as the real Default account (switchable in the
 # account dropdown).
 OWNER = ""
